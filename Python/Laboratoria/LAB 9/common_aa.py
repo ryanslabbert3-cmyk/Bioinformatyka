@@ -1,0 +1,5 @@
+seq_1 = input("Enter 1st protein sequence: ")
+seq_2 = input("Enter 2nd protein sequence: ")
+seq1 = set(seq_1)
+seq2 = set(seq_2)
+print(sorted(seq1 & seq2))
