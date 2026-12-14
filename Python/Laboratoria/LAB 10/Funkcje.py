@@ -15,6 +15,7 @@ def complement(seq: str) -> str :
 
 print(complement("ATGC"))
 
+
 # ZADANIE 2
 def reverse_complement(seq: str) -> str :
   
@@ -62,6 +63,53 @@ def hamming_distance(seq1: str, seq2: str) -> int :
 seq1 = "GAGCCTACTAACGGGAT"
 seq2 = "CATCGTAATGACGGCCT"
 print(hamming_distance(seq1, seq2))
-#usr_input = input("Enter a nucleotide sequence: ")
-#print(f"Complement sequence of {usr_input} is {complement(usr_input)}")
-#print(f"Reverse complementary sequence to {usr_input} is {reverse_complement(usr_input)}")
+
+
+# ZADANIE 5
+import random
+
+def lotto() -> set[int]:
+  """
+  Wielki lotto
+  """
+  lotto = set()
+  while len(lotto) < 6:
+      number = random.randint(1, 49)
+      lotto.add(number)
+  return sorted(lotto)
+
+# ZADANIE 6
+
+Wrong_numbers = []
+Ryan = [1, 2, 3, 4, 5, 6]
+for i in range(0, 1000000):
+   if lotto() == Ryan:
+     print(F"Congratulations u have won")
+     break
+
+# ZADANIE 7 - dla chetnych
+attempt = 0
+picked_numbers = [1, 2, 3, 4, 5, 6]
+while lotto() != picked_numbers:
+  attempt += 1 
+else:
+   print(F"Congratulations u have won at attempt nr {attempt}")
+
+# ZADANIE 8
+def restriction_sites(seq: str, size: int) -> list:
+  """
+  Zidentyfikuje pozycje początku i końca wszytskich 
+  palidnrowmowych sekwencji o podanej dlugosci (size)
+  w zadanej sekwencji DNA
+  """
+
+  seq = seq.upper()
+  nct_lst = []
+  for nct in range(len(seq) - size):
+    palindrom = seq[nct : nct + size]
+    if palindrom == reverse_complement(palindrom):
+      nct_lst.append((nct + 1, nct + size, palindrom))
+
+  return nct_lst
+
+print(restriction_sites("TCAATGCATGCGGGTCTATATGCAT", size=4))
