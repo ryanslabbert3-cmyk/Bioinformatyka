@@ -1,0 +1,105 @@
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(ggplot2)
+x_vals <- seq(-3, 3, 0.05)
+y_vals <- dnorm(x_vals)
+qplot(
+      x = x_vals,
+      y = y_vals,
+      geom = "line",
+      main = "Gęstość rozkładu normalnego z kwantylami",
+      xlab = "x",
+      ylab = "Gęstość"
+      ) + geom_vline(xintercept = qnorm(seq(0.1, 0.9, 0.1)),
+                    linetype = "dashed",
+                    color = "orange",
+                    linewidth = 1)
+```
+b)
+```{r}
+dane1 <- rnorm(n = 50)
+kwantyle_emiryczne <- quantile(dane1, seq(0.1, 0.9, 0.1))
+kwantyle_teorytyczne <- qnorm(seq(0.1, 0.9, 0.1))
+```
+c)
+```{r}
+dane <- data.frame(dane1 = dane1)
+ggplot(data = dane) + geom_histogram(aes(x = dane1,
+                                         y = after_stat(density)),
+                                         fill = "darkgrey",
+                                         color = "black"
+                                    ) +
+                                    stat_function(fun = dnorm, qrgs = list(mean = 0, sd = 1),
+                                                  color = "blue", linewidth = 1
+                                                  )
+
+```
+d)
+```{r}
+qplot(sample = dane1,
+      geom = "qq",
+      main = "Wykres QQ",
+      xlab = "kwantyle teoretyczne",
+      ylab = "kwantyle empiryczne",
+      ) +
+      geom_qq_line(linewidth = 1, color = "red")
+```
+f) $exp(2)$
+```{r}
+qplot(sample = dane1,
+      distribution = qexp,
+      dparams = list(rate = 2),
+      geom = "qq",
+      main = "Wykres QQ",
+      xlab = "kwantyle teoretyczne",
+      ylab = "kwantyle empiryczne",
+      ) +
+      geom_qq_line(linewidth = 1,
+                    dparams = list(rate = 2),
+                    color = "red",
+                   distribution = qexp)
+```
+zadanie 2 a)
+```{r}
+hist(LakeHuron,
+     freq = FALSE,
+     color = "orange",
+     main = "Histogram stanu wody w jeziorze Huron",
+     breaks = 10
+     )
+curve(
+  dnorm(x, mean = 579, sd = 1.32),
+  from = 579 - 3*1.32,
+  to = 579 + 3*1.32,
+  lwd = 2,
+  col = "red",
+  add = TRUE
+) + curve(dnorm(x, 580, 1), add = T, col = "green", lwd = 2)
+```
+c)
+```{r}
+dane = data.frame(LakeHuron = LakeHuron)
+ggplot(data = dane,
+       aes(x = LakeHuron)) +
+      stat_ecdf() +
+      stat_function(fun = pnorm,
+                    args = list(mean = 579, sd = 1.32),
+                    color = "navy",
+                    linewidth = 1
+                    )
+odleglosc_kolmogorowa <- ks.test(LakeHuron, 'pnorm', mean = 579, sd = 1.32)$statistic
+```
+
+```{r}
+srednia <- mean(LakeHuron)
+zmiennosc <- sd(LakeHuron)
+mediana <- median(LakeHuron)
+dolny_kwantyl <- quantile(LakeHuron, 0.25)
+gorny_kwantyl <- quantile(LakeHuron, 0.75)
+min <- min(LakeHuron)
+max <- max(LakeHuron)
+```
+W obserwonwaym okresie poziom ejziora awierla sie pmiedzy 575.96 a 581.86 stop, sredni poziom wunosil 579 stop, a w polowie lat przekraczal 579.12, zmiennosc poziomu wynosila 1.32 stopy, a w polowie lat zawieral sie miedzy 578 a 580
